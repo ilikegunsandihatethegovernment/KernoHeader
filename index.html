@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://cloudflare-dns.com">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Kerno</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Kerno</h1>
+<p class="dim">Paste an email’s raw headers. They stay in your browser. Only an optional lookup sends domain names out.</p>
+<textarea id="input" aria-label="Raw email headers" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Received: from …"></textarea>
+<div><button id="check">Check</button> <button id="clear" class="plain">Clear</button></div>
+<div id="out" aria-live="polite"></div>
+<details>
+<summary>Where do I find headers?</summary>
+<p><b>Gmail:</b> in a desktop-mode browser, open the email, tap ⋮, then “Show original”.</p>
+<p><b>Outlook on the web:</b> open the email, tap …, then View, then “View message source” or “View message details”.</p>
+<p>The iPad Mail and Gmail apps don’t show full headers.</p>
+</details>
+</main>
+<script src="parser.js"></script>
+<script src="lookup.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
